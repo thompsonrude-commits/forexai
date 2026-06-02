@@ -1,0 +1,19 @@
+# Backend
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/forex.db
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/public/sw.js
+frontend/public/workbox-*.js
+frontend/public/worker-*.js
+frontend/public/fallback-*.js
+
+# General
+*.pyc
+.DS_Store
+*.log

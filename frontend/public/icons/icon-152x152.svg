@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="152" viewBox="0 0 152 152">
+  <rect width="152" height="152" rx="30.400000000000002" fill="#0a0e1a"/>
+  <rect width="152" height="152" rx="30.400000000000002" fill="url(#grad)"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0e1a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <text x="76" y="57.76" font-family="Arial,sans-serif" font-weight="bold" font-size="42.56" fill="#3b82f6" text-anchor="middle">FX</text>
+  <text x="76" y="103.36000000000001" font-family="Arial,sans-serif" font-size="21.28" fill="#94a3b8" text-anchor="middle">AI</text>
+  <polyline points="22.8,124.63999999999999 48.64,109.44 76,118.56 103.36000000000001,94.24 129.2,103.36000000000001" 
+    stroke="#22c55e" stroke-width="4.56" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
