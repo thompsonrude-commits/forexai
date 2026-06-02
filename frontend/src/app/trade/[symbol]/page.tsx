@@ -39,7 +39,7 @@ export default function TradePage() {
 
   const loadChart = async () => {
     try {
-      const res = await forexApi.getChart(symbol, interval, 'compact')
+      const res = await forexApi.getChart(symbol, interval)
       setCandles(res.data.candles)
     } catch (e: any) {
       toast.error('Chart error: ' + (e?.response?.data?.detail || e.message))
