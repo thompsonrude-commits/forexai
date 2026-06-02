@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import Navbar from '@/components/Navbar'
 import ForecastTimeline from '@/components/ForecastTimeline'
 import IndicatorPanel from '@/components/IndicatorPanel'
+import SignalCard from '@/components/SignalCard'
 import SignalBadge from '@/components/SignalBadge'
 import { forexApi } from '@/lib/api'
 import { Star, RefreshCw, AlertCircle } from 'lucide-react'
@@ -76,12 +77,11 @@ export default function TradePage() {
 
   useEffect(() => {
     setLoading(true)
-    Promise.all([loadChart(), loadQuote()]).finally(() => setLoading(false))
+    Promise.all([loadChart(), loadQuote(), loadAnalysis()]).finally(() => setLoading(false))
   }, [symbol, interval])
 
   useEffect(() => {
     if (tab === 'Forecast' && !forecast) loadForecast()
-    if (tab === 'Analysis' && !analysis) loadAnalysis()
   }, [tab])
 
   const toggleWatchlist = () => {
@@ -105,12 +105,26 @@ export default function TradePage() {
       <Navbar />
       <div className="max-w-7xl mx-auto px-4 pt-20 pb-10">
 
-        {/* Header */}
+        {/* Signal Card — shown prominently at top */}
+        {quote?.signal && (
+          <div className="mb-6">
+            <SignalCard
+              signal={quote.signal.signal}
+              confidence={quote.signal.confidence}
+              reasons={quote.signal.reasons || []}
+              symbol={symbol}
+              price={quote.price}
+              support={analysis?.support}
+              resistance={analysis?.resistance}
+            />
+          </div>
+        )}
+
+        {/* Price row */}
         <div className="flex items-start justify-between mb-6">
           <div>
             <div className="flex items-center gap-3 mb-1">
               <h1 className="text-3xl font-bold text-white font-mono">{symbol}</h1>
-              {quote && <SignalBadge signal={quote.signal?.signal} confidence={quote.signal?.confidence} size="lg" />}
             </div>
             {quote && (
               <div className="flex items-center gap-4">
@@ -127,7 +141,7 @@ export default function TradePage() {
               <Star className={`w-4 h-4 ${inWatchlist ? 'fill-current' : ''}`} />
               {inWatchlist ? 'Watching' : 'Watch'}
             </button>
-            <button onClick={() => { setForecast(null); setAnalysis(null); loadChart(); loadQuote(); }}
+            <button onClick={() => { setForecast(null); setAnalysis(null); loadChart(); loadQuote(); loadAnalysis(); }}
               className="flex items-center gap-2 px-4 py-2 bg-bg-card border border-bg-border rounded-lg text-slate-400 hover:text-white transition text-sm">
               <RefreshCw className="w-4 h-4" /> Refresh
             </button>
