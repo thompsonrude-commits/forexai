@@ -2,6 +2,7 @@ services:
   - type: web
     name: forexai-backend
     runtime: python
+    pythonVersion: "3.11.9"
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
@@ -13,3 +14,5 @@ services:
         value: sqlite+aiosqlite:///./forex.db
       - key: ENVIRONMENT
         value: production
+      - key: PYTHON_VERSION
+        value: "3.11.9"
