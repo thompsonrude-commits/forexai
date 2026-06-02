@@ -1,14 +1,16 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import Navbar from '@/components/Navbar'
-import TradingChart from '@/components/TradingChart'
 import ForecastTimeline from '@/components/ForecastTimeline'
 import IndicatorPanel from '@/components/IndicatorPanel'
 import SignalBadge from '@/components/SignalBadge'
 import { forexApi } from '@/lib/api'
 import { Star, RefreshCw, AlertCircle } from 'lucide-react'
 import toast from 'react-hot-toast'
+
+const TradingChart = dynamic(() => import('@/components/TradingChart'), { ssr: false })
 
 const INTERVALS = [
   { label: 'Hourly', value: 'hourly' },
@@ -32,6 +34,7 @@ export default function TradePage() {
 
   // Check watchlist from localStorage
   useEffect(() => {
+    if (typeof window === 'undefined') return
     const saved = localStorage.getItem('watchlist')
     const list: string[] = saved ? JSON.parse(saved) : []
     setInWatchlist(list.includes(symbol))

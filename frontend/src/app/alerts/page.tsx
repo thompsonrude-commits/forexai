@@ -23,7 +23,7 @@ export default function AlertsPage() {
   useEffect(() => { loadAlerts() }, [])
 
   const loadAlerts = async () => {
-    const saved = localStorage.getItem('alerts')
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('alerts') : null
     setAlerts(saved ? JSON.parse(saved) : [])
     setLoading(false)
   }

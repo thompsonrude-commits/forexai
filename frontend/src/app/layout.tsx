@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
-import InstallPrompt from '@/components/InstallPrompt'
+import dynamic from 'next/dynamic'
+
+const InstallPrompt = dynamic(() => import('@/components/InstallPrompt'), { ssr: false })
 
 export const viewport: Viewport = {
   themeColor: '#3b82f6',

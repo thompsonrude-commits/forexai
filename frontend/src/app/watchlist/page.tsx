@@ -18,7 +18,7 @@ export default function WatchlistPage() {
 
   const loadWatchlist = async () => {
     // Use localStorage to persist watchlist without auth
-    const saved = localStorage.getItem('watchlist')
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('watchlist') : null
     const syms: string[] = saved ? JSON.parse(saved) : []
     setItems(syms)
     if (syms.length > 0) {
